@@ -8,7 +8,6 @@ This file keeps only general style rules derived from Google Go Style and the Ub
 - Use `goimports` to group imports into standard library, third-party, and local/project imports.
 - Keep package names short, lowercase, and meaningful. Avoid `util`, `common`, `misc`, and stutter such as `user.UserManager` when `user.Manager` is sufficient.
 - Keep files cohesive by package responsibility, not by broad architectural layers.
-- Generated files and `_test.go` files are exempt from package function ordering unless a repository explicitly opts in.
 
 ## Naming
 

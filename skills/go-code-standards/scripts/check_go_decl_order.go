@@ -10,7 +10,6 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strings"
 	"unicode"
 )
@@ -18,18 +17,7 @@ import (
 var generatedRE = regexp.MustCompile(`(?m)^// Code generated .* DO NOT EDIT\.$`)
 var mapNameRE = regexp.MustCompile(`[A-Za-z_]2[A-Za-z_]`)
 
-type declaration struct {
-	name     string
-	file     string
-	line     int
-	exported bool
-}
-
-type packageKey struct {
-	dir  string
-	name string
-}
-
+// main checks declaration style in each handwritten Go file under the target root.
 func main() {
 	repo := flag.String("repo", ".", "repository root")
 	includeTests := flag.Bool("include-tests", false, "include _test.go files in declaration style checks")
@@ -40,7 +28,6 @@ func main() {
 		fail("resolve repo: %v", err)
 	}
 
-	packageKey2declarations := map[packageKey][]declaration{}
 	var violations []string
 	fset := token.NewFileSet()
 	err = filepath.WalkDir(root, func(path string, entry os.DirEntry, walkErr error) error {
@@ -77,64 +64,14 @@ func main() {
 		if err != nil {
 			return err
 		}
-		dir, err := filepath.Rel(root, filepath.Dir(path))
-		if err != nil {
-			return err
-		}
-		key := packageKey{dir: filepath.ToSlash(dir), name: file.Name.Name}
-
-		violations = append(violations, checkStructComments(fset, filepath.ToSlash(rel), file)...)
-		violations = append(violations, checkCollectionNames(fset, filepath.ToSlash(rel), file)...)
-
-		for _, decl := range file.Decls {
-			fn, ok := decl.(*ast.FuncDecl)
-			if !ok || fn.Name == nil || fn.Name.Name == "init" {
-				continue
-			}
-			pos := fset.Position(fn.Pos())
-			packageKey2declarations[key] = append(packageKey2declarations[key], declaration{
-				name:     fn.Name.Name,
-				file:     filepath.ToSlash(rel),
-				line:     pos.Line,
-				exported: startsWithUpper(fn.Name.Name),
-			})
-		}
+		rel = filepath.ToSlash(rel)
+		violations = append(violations, checkDeclarationOrder(fset, rel, file)...)
+		violations = append(violations, checkStructComments(fset, rel, file)...)
+		violations = append(violations, checkCollectionNames(fset, rel, file)...)
 		return nil
 	})
 	if err != nil {
 		fail("%v", err)
-	}
-
-	for key, decls := range packageKey2declarations {
-		sort.Slice(decls, func(i, j int) bool {
-			if decls[i].file != decls[j].file {
-				return decls[i].file < decls[j].file
-			}
-			return decls[i].line < decls[j].line
-		})
-
-		var firstPrivate *declaration
-		for i := range decls {
-			decl := decls[i]
-			if !decl.exported {
-				if firstPrivate == nil {
-					copyDecl := decl
-					firstPrivate = &copyDecl
-				}
-				continue
-			}
-			if firstPrivate != nil {
-				violations = append(violations, fmt.Sprintf(
-					"%s:%d: %s is uppercase/exported but appears after private section started at %s:%d in package %s",
-					decl.file,
-					decl.line,
-					decl.name,
-					firstPrivate.file,
-					firstPrivate.line,
-					formatPackage(key),
-				))
-			}
-		}
 	}
 
 	if len(violations) > 0 {
@@ -145,6 +82,50 @@ func main() {
 	}
 
 	fmt.Println("[ok] Go declaration style")
+}
+
+// checkDeclarationOrder reports exports that appear after the file's first
+// private struct, function, or method. Other declaration kinds do not affect order.
+func checkDeclarationOrder(fset *token.FileSet, rel string, file *ast.File) []string {
+	var declNames []*ast.Ident
+	for _, decl := range file.Decls {
+		switch value := decl.(type) {
+		case *ast.FuncDecl:
+			declNames = append(declNames, value.Name)
+		case *ast.GenDecl:
+			if value.Tok != token.TYPE {
+				continue
+			}
+			for _, spec := range value.Specs {
+				typeSpec := spec.(*ast.TypeSpec)
+				if _, isStruct := typeSpec.Type.(*ast.StructType); isStruct && !typeSpec.Assign.IsValid() {
+					declNames = append(declNames, typeSpec.Name)
+				}
+			}
+		}
+	}
+
+	var firstPrivate *ast.Ident
+	var violations []string
+	for _, name := range declNames {
+		if name.Name == "_" {
+			continue
+		}
+		if !name.IsExported() {
+			if firstPrivate == nil {
+				firstPrivate = name
+			}
+			continue
+		}
+		if firstPrivate != nil {
+			violations = append(violations, fmt.Sprintf(
+				"%s:%d: exported %s must appear before unexported %s at line %d",
+				rel, fset.PositionFor(name.Pos(), false).Line, name.Name,
+				firstPrivate.Name, fset.PositionFor(firstPrivate.Pos(), false).Line,
+			))
+		}
+	}
+	return violations
 }
 
 func checkCollectionNames(fset *token.FileSet, rel string, file *ast.File) []string {
@@ -404,13 +385,6 @@ func startsWithUpper(name string) bool {
 		return unicode.IsUpper(r)
 	}
 	return false
-}
-
-func formatPackage(key packageKey) string {
-	if key.dir == "." {
-		return key.name
-	}
-	return key.dir + " (" + key.name + ")"
 }
 
 func fail(format string, args ...any) {

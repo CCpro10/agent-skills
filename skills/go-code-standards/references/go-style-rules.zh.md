@@ -8,7 +8,6 @@
 - 使用 `goimports` 将导入分为标准库、第三方和本地/项目导入。
 - package 名称保持短、小写且有意义。避免 `util`、`common`、`misc`，也避免 `user.UserManager` 这类重复表达；能写成 `user.Manager` 时就不要重复。
 - 文件按 package 职责保持内聚，不要按过宽的架构层随意切分。
-- 生成代码和 `_test.go` 默认不参与 package 函数顺序检查，除非仓库明确要求纳入。
 
 ## 命名
 

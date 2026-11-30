@@ -8,7 +8,7 @@ python3 -m py_compile scripts/validate_skill.py
 python3 -m py_compile skills/go-code-standards/scripts/enforce_go_style.py
 bash -n scripts/sync_skill.sh scripts/validate_repo.sh
 bash -n skills/svg-to-feishu-board/scripts/svg_to_board.sh
-python3 -m unittest discover -s tests -p 'test_git_review_mode.py'
+python3 -m unittest discover -s tests
 go run skills/go-code-standards/scripts/check_go_decl_order.go --repo .
 
 echo "[ok] repository validation passed"

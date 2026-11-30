@@ -5,7 +5,8 @@ The Chinese version is authoritative; keep this English mirror semantically alig
 - Names must express actual responsibility, object, action and result. Prefer shorter unambiguous names; use consistent established abbreviations such as Req, Resp, Config and Ctx.
 - Name slices/arrays/lists after plural concrete business elements, such as userIDs, orders and skillRefs. Maps use key2value, such as userID2user. Generic list, items, data and mapping names hide meaning.
 - Package-private non-API functions, methods and structs start lowercase. Cross-file calls within a package require no export; methods required by a public interface contract are an exception.
-- Put important exported functions first, other exported functions next, private functions last. Do not export merely to satisfy ordering.
+- In each Go file, all exported struct, function, and method declarations must precede any unexported struct, function, or method declaration, including structs inside `type (...)` blocks. Put important entry points first among exported functions. Do not export merely to satisfy ordering or compare declarations across files by filename.
+- Declaration ordering does not constrain constants, variables, or other types. Generated files are excluded; opt in to check `_test.go` files.
 - Functions need informative process-oriented comments. Explain key steps, conditions and boundaries for complex functions; for example, first parse the advanced-creation title, then use the inspiration title if absent.
 - Exported structs need detailed meaning, purpose and boundary comments; fields explain meaning, source, units and limits.
 - Declare variables after fallible steps and close to first use. Return explicit empty structs or nil on failure. Construct large structs with keyed composite literals rather than incremental field filling.
