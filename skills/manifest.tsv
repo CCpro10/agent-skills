@@ -4,9 +4,10 @@ spark-feature-development	Spark-assisted feature development workflow with deleg
 luna-feature-development	Token-efficient feature development delegated to one Luna subAgent with main-agent review.
 code-risk-review	Review changed code for correctness, field/data, error-handling, concurrency, performance, and logic risks.
 abstraction-review	Review necessity of function values, interfaces, strategies, aliases and wrappers.
-contract-boundary-review	Review input, validation, configuration, failure and fallback responsibilities.
+contract-boundary-review	Review caller-facing API contracts, input validation, configuration, and failure responsibilities.
 review-coordinator	Confirm scope, specialties and models; delegate one subagent per selected review specialty.
 review-findings-recheck	Independently reassess existing review findings and weigh real impact against repair complexity before recommending fixes.
+review-coverage-improvement	Investigate issues missed by earlier reviews and improve the relevant review skill or add an independent specialty.
 more	Outcome-driven metacognition and proactive follow-through, supplied by the user.
 data-model-review	Review data models, long-lived containers, field lifecycles, single source of truth, and data flow without editing code.
 main-flow-review	Review main-flow readability, function responsibilities, and progressively understandable abstraction levels without editing code.

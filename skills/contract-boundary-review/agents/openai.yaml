@@ -1,4 +1,4 @@
 interface:
   display_name: "contract-boundary-review"
-  short_description: "审查输入、配置、校验、错误和降级的责任边界：静默默认值、非法输入修正、重复校验、依赖初始化、吞错与过度防御"
+  short_description: "核对对外接口的调用契约，审查输入校验、默认值和失败处理的责任边界"
   default_prompt: "Use $contract-boundary-review to review the requested changes."

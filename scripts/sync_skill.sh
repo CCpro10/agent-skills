@@ -27,9 +27,11 @@ Skills:
   more                  Outcome-driven metacognition and proactive follow-through
   review-coordinator     Multi-specialty review with user-selected scope and models
   review-findings-recheck Reassess existing findings and decide whether fixes are worthwhile
+  review-coverage-improvement
+                         Investigate missed findings and improve the responsible review skill
   abstraction-review     Behavior abstraction necessity review
   contract-boundary-review
-                         Input, validation, defaults and failure contract review
+                         Caller-facing API contracts, validation, defaults and failure responsibilities
   go-code-standards      English Go code standards skill
   normal-feature-development
                          Normal small feature development workflow skill

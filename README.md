@@ -18,7 +18,7 @@ Use `review-coordinator` for a combined review. It asks for repository/diff scop
 | abstraction-review | Function types/values, single-implementation interfaces, aliases, thin wrappers |
 | main-flow-review | Cross-module business responsibilities, orchestration, abstraction levels, visible control flow |
 | data-model-review | IDL/DB models, fields, ownership, lifecycle, single source of truth |
-| contract-boundary-review | Preconditions/postconditions, validation, defaults, failure responsibilities |
+| contract-boundary-review | Caller-facing API contracts, validation, defaults, failure responsibilities |
 | code-risk-review | Demonstrable bugs, regressions, concurrency, performance, environment isolation |
 
 All specialties are review-only by default; explicit fix requests authorize subsequent edits. A concrete failure owns the primary risk finding; other specialties contribute evidence without duplicating it. Design suggestions seek the best justified design, not the smallest diff. `git-review-mode` remains a separate GoLand workspace operation.
@@ -50,6 +50,8 @@ Confirm the model and reasoning settings when asked. To focus only on Go style a
 
 Use `review-findings-recheck` after a review to independently verify existing findings and weigh actual impact against repair complexity. It classifies validity and recommends must fix, should fix, defer, or no fix; it does not edit by default or run as a seventh parallel specialty. Install with `scripts/sync_skill.sh --skill review-findings-recheck`.
 
+Use `$review-coverage-improvement` when a problem surfaces after a review. It checks what the earlier review could have known, updates the responsible specialty when a rule is missing, and validates the change against the original case. Install with `scripts/sync_skill.sh --skill review-coverage-improvement`.
+
 | Skill | Purpose |
 | --- | --- |
 | `more` | Outcome-driven metacognition and proactive follow-through, with self-contained guidance and examples. |
@@ -63,6 +65,7 @@ Use `review-findings-recheck` after a review to independently verify existing fi
 | `svg-to-feishu-board` | Design or import SVG as editable Feishu whiteboard nodes, with layout guides, local preview, and cloud verification. Requires an authorized `lark-cli`. |
 | `git-review-mode` | Use the main checkout as a fixed GoLand review directory, with staged diffs against the latest remote base and untouched feature worktrees. |
 | `review-findings-recheck` | Reassess existing findings, acceptable failures, and the benefit versus complexity of proposed fixes. |
+| `review-coverage-improvement` | Learn from missed findings and improve a review specialty or add an independent one. |
 
 ## Migration From The Old Single-Skill Layout
 
