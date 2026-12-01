@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo_url="${GO_CODE_STANDARDS_REPO:-https://github.com/CCpro10/go-code-standards.git}"
+repo_url="${GO_CODE_STANDARDS_REPO:-https://github.com/CCpro10/agent-skills.git}"
 skill="${GO_CODE_STANDARDS_SKILL:-go-code-standards}"
 target="${GO_CODE_STANDARDS_TARGET:-}"
 target_root="${GO_CODE_STANDARDS_TARGET_ROOT:-}"

@@ -1,6 +1,6 @@
-# Codex Skills
+# Agent Skills
 
-A multi-Skill repository for Codex workflows.
+A collection of Skills for code review, feature development, and other workflows in Codex and Claude Code.
 
 This repository follows the common public Skill-repo pattern: each Skill is a self-contained directory under `skills/<skill-name>/` with its own `SKILL.md`, optional `agents/`, `references/`, and `scripts/`.
 
@@ -30,8 +30,8 @@ Calibration examples: a fixed `Runner func(...)` belongs to abstraction; prematu
 Install just the coordinator and six review specialties:
 
 ```bash
-git clone https://github.com/CCpro10/go-code-standards.git
-cd go-code-standards
+git clone https://github.com/CCpro10/agent-skills.git
+cd agent-skills
 for skill in review-coordinator go-code-standards abstraction-review main-flow-review \
   data-model-review contract-boundary-review code-risk-review; do
   GO_CODE_STANDARDS_REPO="file://$PWD" bash scripts/sync_skill.sh --agent codex --skill "$skill" || break
@@ -73,55 +73,55 @@ Earlier versions exposed the Go standards Skill at the repository root. This rep
 Install the default Go standards Skill for Codex:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash
 ```
 
 Install for another agent:
 
 ```bash
 # Claude Code personal skills path: ~/.claude/skills
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --agent claude-code
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --agent claude-code
 
 # Install to all supported local agents
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --agent all
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --agent all
 ```
 
 Install a specific Skill:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill more
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill normal-feature-development
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill spark-feature-development
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill luna-feature-development
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill code-risk-review
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill data-model-review
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill main-flow-review
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill svg-to-feishu-board
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill git-review-mode
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill code-risk-review --agent claude-code
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill more
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill normal-feature-development
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill spark-feature-development
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill luna-feature-development
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill code-risk-review
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill data-model-review
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill main-flow-review
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill svg-to-feishu-board
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill git-review-mode
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill code-risk-review --agent claude-code
 ```
 
 Install Go standards (Chinese authoritative rules are bundled):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --skill go-code-standards
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill go-code-standards
 ```
 
 Install all Skills:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --all
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --all --agent claude-code
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --all
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --all --agent claude-code
 ```
 
 Backward-compatible language aliases:
 
 ```bash
 # English Go standards
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --lang en
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --lang en
 
 # Chinese Go standards
-curl -fsSL https://raw.githubusercontent.com/CCpro10/go-code-standards/main/scripts/sync_skill.sh | bash -s -- --lang zh
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --lang zh
 ```
 
 Default install paths:
