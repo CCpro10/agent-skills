@@ -1,6 +1,6 @@
 ---
 name: go-code-standards
-description: Review local Go expression: naming, comments, exports, declaration order, formatting, variable placement and struct literals. Review-only by default; data design, behavior abstraction, orchestration, contracts and failures belong to other specialties.
+description: "Review Go naming, comments, exports, declaration order, formatting, variable placement, struct literals, and code placement within existing responsibilities. Review-only by default; data design, behavior abstraction, orchestration, contracts and failures belong to other specialties."
 ---
 
 # Go Expression Review

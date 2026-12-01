@@ -14,9 +14,9 @@ Use `review-coordinator` for a combined review. It asks for repository/diff scop
 
 | Specialty | Owns |
 | --- | --- |
-| go-code-standards | Naming, comments, exports, layout, local expression |
+| go-code-standards | Naming, comments, exports, layout, code placement within existing responsibilities |
 | abstraction-review | Function types/values, single-implementation interfaces, aliases, thin wrappers |
-| main-flow-review | Business orchestration, abstraction levels, visible control flow |
+| main-flow-review | Cross-module business responsibilities, orchestration, abstraction levels, visible control flow |
 | data-model-review | IDL/DB models, fields, ownership, lifecycle, single source of truth |
 | contract-boundary-review | Preconditions/postconditions, validation, defaults, failure responsibilities |
 | code-risk-review | Demonstrable bugs, regressions, concurrency, performance, environment isolation |
@@ -25,7 +25,28 @@ All specialties are review-only by default; explicit fix requests authorize subs
 
 Calibration examples: a fixed `Runner func(...)` belongs to abstraction; prematurely retained `BackgroundTurn` state to data modeling; replay logic invading online orchestration to main flow; silent missing-config defaults to contracts; duplicate billing or incorrect lane routing to risk; compressed parameter formatting to Go expression. Do not remove legitimate framework callbacks, immutable snapshots, or concrete domain types merely to reduce counts.
 
-Install the coordinator and selected specialties with `scripts/sync_skill.sh --skill NAME`. `--all` installs the full set.
+### Review Quick Start
+
+Install just the coordinator and six review specialties:
+
+```bash
+git clone https://github.com/CCpro10/go-code-standards.git
+cd go-code-standards
+for skill in review-coordinator go-code-standards abstraction-review main-flow-review \
+  data-model-review contract-boundary-review code-risk-review; do
+  GO_CODE_STANDARDS_REPO="file://$PWD" bash scripts/sync_skill.sh --agent codex --skill "$skill" || break
+done
+```
+
+Use `--agent claude-code` for Claude Code or `--agent all` for both. To update this set, pull the latest version of the checkout and rerun the loop. The installer's `--all` flag installs every Skill, including non-review workflows.
+
+Open the project you want to review. In a Codex chat, send:
+
+```text
+$review-coordinator Review my staged changes. Use all six specialties. Report findings only; do not edit files.
+```
+
+Confirm the model and reasoning settings when asked. To focus only on Go style and placement, use `$go-code-standards` instead.
 
 Use `review-findings-recheck` after a review to independently verify existing findings and weigh actual impact against repair complexity. It classifies validity and recommends must fix, should fix, defer, or no fix; it does not edit by default or run as a seventh parallel specialty. Install with `scripts/sync_skill.sh --skill review-findings-recheck`.
 

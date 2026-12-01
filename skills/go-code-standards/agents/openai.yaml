@@ -1,6 +1,6 @@
 interface:
   display_name: "Go Expression Standards"
-  short_description: "Review Go naming, comments, exports and local expression"
-  default_prompt: "Use $go-code-standards to review this Go code for naming, comments, exports, formatting, and local expression."
+  short_description: "Review Go expression, exports, and code placement"
+  default_prompt: "Use $go-code-standards to review Go naming, comments, exports, formatting, and whether the implementation belongs in its current directory or package."
 policy:
   allow_implicit_invocation: false

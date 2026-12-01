@@ -13,6 +13,7 @@ The Chinese version is authoritative; keep this English mirror semantically alig
 - Use meaningful documented constants for business states and protocol values rather than raw strings. Duplicate constant declarations belong to abstraction review.
 - Break parameters, fields and logic phases into readable lines. Keep package names concise and meaningful.
 - Use code.byted.org/lang/gg/gptr and gptr.Of, with explicit numeric types such as gptr.Of[int64](...) when needed; do not hand-write pointer helpers.
+- **Code placement and cohesion.** Check whether new code belongs in an existing directory or package with the same responsibility. Use comparable implementations, callers, and dependency direction, not directory names alone. If related implementations are scattered, identify the current location, recommend a specific destination, and explain why it improves discoverability and maintenance. Do not mix distinct responsibilities merely to colocate code; cross-module business responsibilities and orchestration belong to main-flow-review.
 - Suggest file splits and directory moves; perform them only when the user explicitly authorizes them.
 - Apply these rules before general Go guidance and non-conflicting project conventions. Current explicit user instructions take precedence.
 
