@@ -9,6 +9,7 @@ review-coordinator	Confirm scope, specialties and models; delegate one subagent 
 review-findings-recheck	Independently reassess existing review findings and weigh real impact against repair complexity before recommending fixes.
 review-coverage-improvement	Investigate issues missed by earlier reviews and improve the relevant review skill or add an independent specialty.
 more	Outcome-driven metacognition and proactive follow-through, supplied by the user.
+technical-solution	Write or revise technical designs based on user scenarios, existing code, and implementation trade-offs.
 data-model-review	Review data models, long-lived containers, field lifecycles, single source of truth, and data flow without editing code.
 main-flow-review	Review main-flow readability, function responsibilities, and progressively understandable abstraction levels without editing code.
 svg-to-feishu-board	Design or import SVG as editable Feishu whiteboard nodes, with local preview and cloud verification.

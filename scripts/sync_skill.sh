@@ -25,6 +25,7 @@ Agents:
 
 Skills:
   more                  Outcome-driven metacognition and proactive follow-through
+  technical-solution     Write or revise technical designs using requirements and code
   review-coordinator     Multi-specialty review with user-selected scope and models
   review-findings-recheck Reassess existing findings and decide whether fixes are worthwhile
   review-coverage-improvement
