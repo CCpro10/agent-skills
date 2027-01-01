@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术文章写作"
+  short_description: "撰写、扩写或润色技术博客与专栏文章，涵盖原理推导、配图与去 AI 味审查"
+  default_prompt: "用 $technical-article-writing 编写或润色技术文章，讲清原理、算例与边界，并做去 AI 味检查。"

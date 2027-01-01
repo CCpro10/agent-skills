@@ -56,6 +56,7 @@ Use `$review-coverage-improvement` when a problem surfaces after a review. It ch
 | --- | --- |
 | `more` | Outcome-driven metacognition and proactive follow-through, with self-contained guidance and examples. |
 | [`technical-solution`](skills/technical-solution/SKILL.md) | Write or revise technical designs based on user scenarios and existing code, including trade-offs, implementation changes, testing, and rollout. |
+| [`technical-article-writing`](skills/technical-article-writing/SKILL.md) | Write, expand, or polish technical blog articles and series, covering clear derivation, minimal examples, Mermaid/SVG diagrams, and de-AI review with real cases. |
 | `go-code-standards` | English Go style, readability, and maintainability review. |
 | `normal-feature-development` | Normal small feature workflow: explore code, choose a simple approach, implement, and verify without subAgents. |
 | `spark-feature-development` | Spark-assisted feature workflow: summarize change points, delegate implementation to Spark, then review and polish. |
@@ -95,6 +96,7 @@ Install a specific Skill:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill more
 curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill technical-solution
+curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill technical-article-writing
 curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill normal-feature-development
 curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill spark-feature-development
 curl -fsSL https://raw.githubusercontent.com/CCpro10/agent-skills/main/scripts/sync_skill.sh | bash -s -- --skill luna-feature-development
